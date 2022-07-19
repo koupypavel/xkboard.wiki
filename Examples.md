@@ -9,9 +9,20 @@ In order to program the MCU using the debug circuit, the correct firmware must b
 
 The example with the flashing of the LEDs depending on the pressed buttons is implemented on the FPGA as a circuit with counters simulating different flashing frequency and using the buttons and multiplexer the flashing source is selected, which is fed to all three assembled LEDs D1-D3. The circuit in the FPGA is illustrated in Figure 10.2. This circuit is then augmented with a Reveal logic analyzer to monitor the individual signals used in the circuit. The change captured by the Reveal analyzer in Figure 10.3 shows the moment when the S1 button was pressed and an output with a 10 Hz flicker rate is selected.
 
-Translated with www.DeepL.com/Translator (free version)
 ![image](https://user-images.githubusercontent.com/10815404/179639561-d0aed662-b3d1-4bd7-9b61-333b41a6445d.png)
-
+![image](https://user-images.githubusercontent.com/10815404/179639668-17c1b79c-0558-48f0-b297-d8ca0b92b29e.png)
 
 ## Arduino shield
+
+Within the MCU platform, the examples with LED flashing and button sensing are a repeat of the previous example and we will focus mainly on the implementation of the logic for the LED display.
+For the implementation of the display we will use the classic GPIO pin functionality. There is an implementation for this module for the Arduino circuit and it is therefore possible to be partly inspired by this implementation and we will also stick to the naming of the different functions used in the Arduino libraries. The main function for serial data writing to the data output is the shiftOut()1 function. This function loops through the specified byte that is currently being sent and writes it bit by bit to the data wire, while generating a falling edge clock signal between each bit, which is then written to the register. The writing is done according to the above code. It is initiated by changing the logic level of the enable signal to a logic zero. Then, the data and address for each display are written using the shiftOut() function to change the logic level of the enable signal between each letter to separate the data, address value pairs.
+
+![image](https://user-images.githubusercontent.com/10815404/179639697-300e8e71-b2d8-4756-bb8b-48c77599a62d.png)
+
+For the FPGA, we will also show the circuit for controlling the LED display in particular, since we have already covered the connection of the buttons and LEDs in the first example. For the control signals, we will create output ports, which we will then assign to inputs in the Arduino pin group, as shown in the display specification above. For this behavior, we will create a behavioral description and in it a process that will control the sending of the selected letter and address of the seven segment display bit by bit, i.e. state by state, based on the CURR_STATE state variable. The sending of the two eight-bit values is separated by an enable signal, marked as st in the simulation. Each state for sending a single bit is divided into two states, where within the initialization of the command and issuing the data to the pin marked as data in the figure and generates the clock state change within the mentioned first and second steps, because of the two steps the next state respectively bit to be sent has to be stored, after issuing the data the data is pushed into the register with the clock change to logic zero. 
+Multiplexers are used to select individual letters and their addresses, based on a four value counter, the multiplexer selects one of the four letters from the resulting word "AHOJ" and the corresponding address.
+
+![image](https://user-images.githubusercontent.com/10815404/179639812-2bfcf4b4-5bda-4727-a487-a8bbc323b988.png)
+![image](https://user-images.githubusercontent.com/10815404/179639875-078eb8f3-5601-4a51-85ae-2317d8efc852.png)
+
 ## 3D printed servo arm with joystick
