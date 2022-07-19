@@ -14,7 +14,8 @@ Flashing the application is possible in several ways, it is possible via the USB
 ## Debug
 
 ## Pinout
-
-
+![image](https://user-images.githubusercontent.com/10815404/179639063-c54b35b8-d236-4e18-9c96-ac6863a9853b.png)
+![image](https://user-images.githubusercontent.com/10815404/179639069-ea8def5d-62c8-4ebc-b388-0c12ac1521b5.png)
+![image](https://user-images.githubusercontent.com/10815404/179639073-b15608c1-1230-4dec-b38a-6b3b4accb078.png)
 
 
