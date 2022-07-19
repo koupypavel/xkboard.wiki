@@ -36,4 +36,6 @@ The wiring makes use of an Andruino expansion module fitted with a joystick and 
 The servomotors can be controlled using an alternating PWM signal with a frequency of typically 50 Hz. This frequency implies a period of 20 milliseconds, and to control the servomotor, an alternation in the range of typically 0.5 - 1.5 milliseconds is required. The extreme value means a full rotation of 0 or 180 degrees. A rotation to the centre is therefore achieved with an alternation of about 1ms. We give approximate figures because there are many kinds of imitations and it is possible that the values vary. So if we have a source signal for a 64 kHz PWM counter, one clock tick will take 1/64000 seconds. The PWM counter has a range of 0 to frequencies given by a maximum value of 20 milliseconds, for these values a counter from 0 to 1280 is required. For example, for a center rotation of 1ms, the PWM needs to hold the signal at logic one for 64 ticks, which corresponds to 1/20th of a clock cycle. The circuit diagram in Figure 10.10 shows the complete interconnection and mapping of the pins used.
 
 ![image](https://user-images.githubusercontent.com/10815404/179640031-b0a7d984-756a-4c0c-bcc8-2710f8164ec1.png)
+![image](https://user-images.githubusercontent.com/10815404/179640103-07d4eb6a-3fb2-4d9d-bf73-9d996ec0c2c3.png)
+
 
