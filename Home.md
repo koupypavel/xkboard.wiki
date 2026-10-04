@@ -1,4 +1,13 @@
+# XKboard
 
-# Overview
-The aim of the work is the design and implementation of two circuit boards delivering learning platforms, which will consist of two separate circuit boards with ARM MCU and a programmable FPGA gate array that will be interconnectable and appropriately complemented by peripherals. These platforms will be developed by analysing current teaching and development platform solutions and then demonstrating on practical examples. The main benefit of this work should be update and simplification of existing equipment. At the same time, there is an emphasis on greater transparency of the whole solution, so that it is not too complicated for an aspiring student to familiarise himself with modern micro-controllers and programmable gate arrays and can link the simpler units into more complex ones, where the individual boards can be used as separate working units and their interconnection will provide a computationaly stronger yet more complex device.
+The documentation now lives in the repository, so it is versioned together with the hardware and firmware sources:
 
+| Topic | Page |
+|---|---|
+| Overview, repository layout, board interconnect, known issues | [README.md](https://github.com/koupypavel/xkboard/blob/main/README.md) |
+| MCU board (LPC4327): hardware, pinout, boot modes, MCUXpresso, OpenOCD debugging | [xkboard_mcu/README.md](https://github.com/koupypavel/xkboard/blob/main/xkboard_mcu/README.md) |
+| FPGA board (MachXO3D): hardware, pinout, Lattice Diamond, programming, Reveal | [xkboard_fpga/README.md](https://github.com/koupypavel/xkboard/blob/main/xkboard_fpga/README.md) |
+| Demonstration examples (blink, I2C configuration, Arduino shield, servo arm) | [docs/examples.md](https://github.com/koupypavel/xkboard/blob/main/docs/examples.md) |
+| PCB design, manufacturing, assembly and bring-up | [docs/hardware-design.md](https://github.com/koupypavel/xkboard/blob/main/docs/hardware-design.md) |
+
+The full master's thesis (Czech) is [doc.pdf](https://github.com/koupypavel/xkboard/blob/main/doc.pdf).
